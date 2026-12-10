@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/routeTree.gen.ts", "!**/drizzle/meta"]
+    "includes": ["**", "!**/routeTree.gen.ts", "!**/drizzle/meta", "!.agents", "!.claude"]
   },
   "formatter": {
     "enabled": true,
@@ -42,11 +42,13 @@
   },
   "overrides": [
     {
-      "includes": ["apps/web/src/components/ui/**"],
+      "includes": ["packages/ui/src/components/**"],
       "linter": {
         "rules": {
           "a11y": "off",
-          "suspicious": { "noArrayIndexKey": "off" }
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
         }
       }
     }
