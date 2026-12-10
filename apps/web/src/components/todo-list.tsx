@@ -1,10 +1,12 @@
 import type { Todo } from '@acme-corp/contract'
-import { Trash2 } from 'lucide-react'
+import { Button } from '@acme-corp/ui/components/button'
+import { Checkbox } from '@acme-corp/ui/components/checkbox'
+import { Input } from '@acme-corp/ui/components/input'
+import { cn } from '@acme-corp/ui/lib/utils'
+import { Delete02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button.tsx'
-import { Checkbox } from '@/components/ui/checkbox.tsx'
-import { Input } from '@/components/ui/input.tsx'
 
 interface TodoListProps {
   todos: Todo[]
@@ -53,7 +55,7 @@ export function TodoList({ todos, onAdd, onToggle, onDelete }: TodoListProps) {
               />
               <label
                 htmlFor={todo.id}
-                className={`flex-1 ${todo.done ? 'text-muted-foreground line-through' : ''}`}
+                className={cn('flex-1', todo.done && 'text-muted-foreground line-through')}
               >
                 {todo.title}
               </label>
@@ -63,7 +65,7 @@ export function TodoList({ todos, onAdd, onToggle, onDelete }: TodoListProps) {
                 aria-label={t('todos.delete')}
                 onClick={() => void onDelete(todo)}
               >
-                <Trash2 />
+                <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
               </Button>
             </li>
           ))}

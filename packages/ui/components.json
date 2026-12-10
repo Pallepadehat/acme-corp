@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "ui-sdk-luma",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "stone",
+    "cssVariables": true
+  },
+  "iconLibrary": "hugeicons",
+  "aliases": {
+    "components": "@acme-corp/ui/components",
+    "utils": "@acme-corp/ui/lib/utils",
+    "hooks": "@acme-corp/ui/hooks",
+    "lib": "@acme-corp/ui/lib",
+    "ui": "@acme-corp/ui/components"
+  },
+  "rtl": false,
+  "menuColor": "default",
+  "menuAccent": "subtle"
+}

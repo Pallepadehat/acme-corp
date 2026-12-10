@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreExportsUsedInFile": true,
+  "ignore": [".agents/**"],
   "workspaces": {
     ".": {
       "entry": ["e2e/**/*.spec.ts", "scripts/*.ts"]
@@ -8,8 +9,8 @@
     "apps/api": {
       "ignoreDependencies": ["pino-pretty"]
     },
-    "apps/web": {
-      "entry": ["src/components/ui/**/*.tsx"]
+    "packages/ui": {
+      "entry": ["src/components/**/*.tsx", "src/lib/*.ts"]
     }
   }
 }

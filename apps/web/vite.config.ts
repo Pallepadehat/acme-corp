@@ -43,6 +43,8 @@ export default defineConfig({
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'router', test: /node_modules[\\/]@tanstack[\\/]/ },
             { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next)/ },
+            // No group for @ui-sdk: one chunk would pull the parts only some pages
+            // use (menus, sheets) into the first load. Per-page chunks load less.
           ],
         },
       },
