@@ -22,7 +22,7 @@
     "test:e2e": "playwright test",
     "knip": "knip",
     "rename": "bun scripts/rename.ts",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run build && bun run knip",
+    "check": "biome check . && turbo run typecheck test build && tsc --noEmit && knip",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:generate": "bun --filter @acme-corp/db db:generate",
